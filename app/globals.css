@@ -280,3 +280,49 @@ h1, h2, h3 { text-wrap: balance; }
   .comparison-tag-after { right: 12px; }
   .comparison figcaption { flex-direction: column; gap: 10px; }
 }
+
+/* Motion is progressive: content remains visible without animation support. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .sectionhead, .story, .aboutband {
+      animation: reveal-section linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+    @keyframes reveal-section {
+      from { opacity: .55; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
+  .navlinks a { position: relative; text-decoration: none; transition: color .2s ease; }
+  .navlinks a::after {
+    content: ""; position: absolute; inset: auto 0 6px; height: 1px;
+    background: currentColor; transform: scaleX(0); transform-origin: left;
+    transition: transform .25s ease;
+  }
+  .navlinks a:hover::after, .navlinks a:focus-visible::after, .navlinks a.active::after { transform: scaleX(1); }
+  .project > img, .project .demo-cover { transition: filter .25s ease; }
+  @media (hover: hover) {
+    .project:hover > img, .project:hover .demo-cover { filter: brightness(.92); }
+  }
+}
+
+/* Native horizontal scrolling keeps touch, trackpad and keyboard behavior intact. */
+.featured-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(260px, 42%);
+  grid-template-columns: none;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: inline proximity;
+  scrollbar-width: thin;
+  padding-block: 4px 16px;
+}
+.featured-grid .project { scroll-snap-align: start; }
+.featured-grid .project:first-child { grid-column: auto; }
+.featured-grid .project:first-child .demo-cover { aspect-ratio: 4 / 3; }
+.featured-grid .project:first-child .demo-poster strong { font-size: clamp(22px, 2vw, 28px); }
+@media (max-width: 800px) {
+  .featured-grid { grid-auto-columns: minmax(250px, 84%); }
+}
