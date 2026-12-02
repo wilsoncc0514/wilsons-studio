@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { CreativeToolDemo } from "@/components/creative-tool-demo";
 import { ImageComparison } from "@/components/image-comparison";
 import { ProjectCard } from "@/components/project-card";
+import { WorkMarquee } from "@/components/work-marquee";
 import { projects } from "@/data/projects";
 import { isLocale, ui } from "@/lib/i18n";
 
@@ -50,7 +51,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
     </section>
     <section className="section shell featured-work">
       <div className="sectionhead"><h2>{t.work}</h2><Link className="text-link" href={`/${lang}/portfolio?category=all`}>{t.viewAll}</Link></div>
-      <div className="grid featured-grid">{featured.map((project) => <ProjectCard key={project.slug} project={project} lang={lang}/>)}</div>
+      <WorkMarquee lang={lang}>{featured.map((project) => <ProjectCard key={project.slug} project={project} lang={lang}/>)}</WorkMarquee>
     </section>
     <section className="section shell retouch-showcase" id="retouch-demo">
       <div className="sectionhead"><h2>{zh ? "修图对比" : "Retouching comparison"}</h2></div>
