@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -34,5 +34,5 @@ jobs:
         run: |
           npm run build:sites
           node scripts/check-static.mjs
-      - name: Dependency audit (high/critical)
-        run: npm audit --audit-level=high
+      - name: Dependency audit (all severities)
+        run: npm audit
