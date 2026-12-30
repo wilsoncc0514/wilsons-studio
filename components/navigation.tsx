@@ -8,7 +8,8 @@ import { ui } from "@/lib/i18n";
 import { ThemeToggle } from "./theme-toggle";
 
 export function Navigation({ lang }: { lang: Locale }) {
-  const pathname = usePathname();
+  const pathname = usePathname().replace(/\/$/, "");
+  const header = useRef<HTMLElement>(null);
   const [openPath, setOpenPath] = useState<string | null>(null);
   const open = openPath === pathname;
   const toggle = useRef<HTMLButtonElement>(null);
@@ -18,8 +19,16 @@ export function Navigation({ lang }: { lang: Locale }) {
   const items = [
     [t.home, `/${lang}`],
     [t.portfolio, `/${lang}/portfolio`],
+    [lang === "zh" ? "实验室" : "Lab", `/${lang}/lab`],
     [t.about, `/${lang}/about`],
   ];
+
+  useEffect(() => {
+    const update = () => header.current?.classList.toggle("compact", window.scrollY > 56);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
 
   useEffect(() => {
     const desktop = window.matchMedia("(width > 800px)");
@@ -43,7 +52,7 @@ export function Navigation({ lang }: { lang: Locale }) {
   });
 
   return (
-    <header className="nav"
+    <header className="nav" ref={header}
       onBlur={(event) => {
         if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpenPath(null);
       }}

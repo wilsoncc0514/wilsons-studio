@@ -45,7 +45,7 @@ export function ProjectTransitions({ children }: { children: ReactNode }) {
   useEffect(() => {
     const flight = active.current;
     if (!flight) return;
-    if (flight.href !== pathname) { flight.cleanup(); return; }
+    if (flight.href !== pathname.replace(/\/$/, "")) { flight.cleanup(); return; }
     let frame = 0;
     let target: HTMLImageElement | null = null;
     const finish = () => {
@@ -61,9 +61,9 @@ export function ProjectTransitions({ children }: { children: ReactNode }) {
       flight.target = target;
       target.style.opacity = "0";
       gsap.to(flight.image, {
-        left: rect.left, top: rect.top, width: rect.width, height: rect.height,
-        borderRadius: getComputedStyle(target).borderRadius,
-        duration: 0.65, ease: "power3.inOut", onComplete: finish,
+        x: rect.left - flight.image.offsetLeft, y: rect.top - flight.image.offsetTop,
+        scaleX: rect.width / flight.image.offsetWidth, scaleY: rect.height / flight.image.offsetHeight,
+        transformOrigin: "top left", duration: 0.48, ease: "power3.inOut", onComplete: finish,
       });
     };
     // Let Next's scroll restoration and the destination layout settle first.

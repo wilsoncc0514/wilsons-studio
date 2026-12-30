@@ -1,5 +1,16 @@
 import type { Metadata, Viewport } from "next";
 import { themeColors } from "./theme";
+import type { Locale } from "@/data/projects";
+
+export function pageMetadata(lang: Locale, path = "", title?: string): Metadata {
+  return {
+    ...(title && { title }),
+    alternates: {
+      canonical: `/${lang}${path}`,
+      languages: { "zh-CN": `/zh${path}`, en: `/en${path}` },
+    },
+  };
+}
 
 export const siteMetadata: Metadata = {
   title: {

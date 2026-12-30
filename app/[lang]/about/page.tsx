@@ -1,11 +1,17 @@
 import { notFound } from "next/navigation";
 import { isLocale, ui } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/site-metadata";
 import { CopyEmail } from "@/components/copy-email";
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  if (isLocale(lang)) return pageMetadata(lang, "/about", ui[lang].about);
+}
 
 const content = {
   zh: {
-    intro: "我是 Wilson，一名专注于商业视觉设计与 Photoshop 修图的视觉创作者。我喜欢在想象力与清晰表达之间寻找平衡，让每一个画面既有审美，也能真正服务于传播与商业场景。",
-    detail: "我的创作方向包括商业封面、展会视觉、产品图修饰、人物修图与图像合成。我注重构图、色彩统一、人物一致性和整体质感，也持续探索传统设计流程与数字创作工具的结合。",
+    intro: "我是 Wilson，做商业视觉设计和图像精修，也为自己的创作流程设计工具。",
+    detail: "从展会主视觉到一张产品图，我在意的是同一个问题：第一眼看见什么，放大之后又能看见什么？做合成时，我会检查光从哪里来；处理人像时，我希望保留每个人自己的特征。",
     philosophy: "工具帮助我拓展视觉可能性，但真正决定作品品质的，始终是判断、选择与对细节的坚持。",
     capabilities: "能力与方向",
     process: "我的创作方式",
@@ -13,8 +19,8 @@ const content = {
     contactTitle: "联系 Wilson",
   },
   en: {
-    intro: "I’m Wilson, a visual creator focused on commercial visual design and Photoshop retouching. I look for the balance between imagination and clarity—making work that feels considered and performs in real communication and commercial settings.",
-    detail: "My practice spans campaign covers, exhibition visuals, product finishing, portrait retouching, and image compositing. I care deeply about composition, color harmony, consistency, and overall finish, while continuously refining my digital design workflow.",
+    intro: "I’m Wilson. I design commercial visuals, retouch images and build tools for my own studio practice.",
+    detail: "From exhibition graphics to a single product shot, I ask the same question: what do you see at first glance, and what do you notice up close? In a composite I look for the source of the light. In a portrait I want to keep the features that make someone recognizable.",
     philosophy: "Tools can extend visual possibility, but the quality of the result still comes down to judgment, selection, and care for detail.",
     capabilities: "Focus & Capabilities",
     process: "How I Work",

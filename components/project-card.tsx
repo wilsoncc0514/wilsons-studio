@@ -1,29 +1,23 @@
 import Image from "next/image";
 import { ProjectLink } from "./project-transition";
-import { categoryNames, type Locale, type Project } from "@/data/projects";
+import { projectLabel, type Locale, type Project } from "@/data/projects";
 import { ToolComposition } from "./tool-composition";
 
-export function ProjectCard({ project, lang, eager = false, headingLevel = 3 }: { project: Project; lang: Locale; eager?: boolean; headingLevel?: 2 | 3 }) {
-  const title = project.title[lang];
-  const category = categoryNames[project.category][lang];
-  const status = project.demo
-    ? (lang === "zh" ? "概念演示" : "Concept demo")
-    : project.placeholder ? (lang === "zh" ? "占位封面" : "Placeholder cover") : "";
+type Props = {
+  project: Project; lang: Locale; eager?: boolean; headingLevel?: 2 | 3; duplicate?: boolean;
+};
 
-  return (
-    <ProjectLink
-      className="project"
-      data-transition={project.demo ? "none" : undefined}
-      href={`/${lang}/portfolio/${project.slug}`}
-    >
-      {project.demo ? <ToolComposition lang={lang} kind={project.demo} compact/> : <Image src={project.coverImage} alt="" width={1200} height={900} sizes="(max-width: 800px) 100vw, (max-width: 1240px) 50vw, 578px" loading={eager ? "eager" : "lazy"}/>}
-      <div className="meta">
-        <div>
-          {headingLevel === 2 ? <h2>{title}</h2> : <h3>{title}</h3>}
-          <p>{category}{status ? ` · ${status}` : ""}</p>
-        </div>
-        <span className="arrow" aria-hidden="true">↗</span>
-      </div>
-    </ProjectLink>
-  );
+export function ProjectCard({ project, lang, eager = false, headingLevel = 3, duplicate }: Props) {
+  const Heading = headingLevel === 2 ? "h2" : "h3";
+  const [width, height] = project.size ?? [1200, 900];
+  return <ProjectLink className="project" data-transition={project.demo ? "none" : undefined}
+    tabIndex={duplicate ? -1 : undefined} draggable={false} href={`/${lang}/portfolio/${project.slug}`}>
+    {project.demo ? <ToolComposition lang={lang} kind={project.demo} compact/> :
+      <Image src={project.coverImage} alt="" width={width} height={height} draggable={false}
+        sizes="(max-width: 800px) 100vw, 52vw" loading={eager ? "eager" : "lazy"}/>}
+    <div className="meta">
+      <Heading>{project.title[lang]}</Heading>
+      <p>{projectLabel(project, lang)}</p>
+    </div>
+  </ProjectLink>;
 }

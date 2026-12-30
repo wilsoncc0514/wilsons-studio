@@ -1,12 +1,11 @@
 import Link from "next/link";
-import { categoryNames, projects, type Locale } from "@/data/projects";
+import { categoryNames, work, tools, type Locale } from "@/data/projects";
 import { ui } from "@/lib/i18n";
 import { ProjectCard } from "./project-card";
 
 export function PortfolioGrid({ lang, filter }: { lang: Locale; filter: string }) {
-  const visible = filter === "all"
-    ? projects
-    : projects.filter((project) => project.category === filter);
+  const visible = filter === "all" ? work : filter === "creative-tools" ? tools
+    : work.filter((project) => project.category === filter);
   const portfolioPath = `/${lang}/portfolio`;
 
   return <>
@@ -19,7 +18,7 @@ export function PortfolioGrid({ lang, filter }: { lang: Locale; filter: string }
       >
         {ui[lang].all}
       </Link>
-      {Object.entries(categoryNames).map(([key, value]) => (
+      {Object.entries(categoryNames).filter(([key]) => key !== "creative-tools").map(([key, value]) => (
         <Link
           className={`chip ${filter === key ? "active" : ""}`}
           href={{ pathname: portfolioPath, query: { category: key } }}
@@ -30,6 +29,7 @@ export function PortfolioGrid({ lang, filter }: { lang: Locale; filter: string }
           {value[lang]}
         </Link>
       ))}
+      <Link className={`chip ${filter === "creative-tools" ? "active" : ""}`} href={`/${lang}/lab`}>{lang === "zh" ? "实验室" : "Lab"}</Link>
     </nav>
     <div className="grid project-grid">
       {visible.map((project, index) => (
